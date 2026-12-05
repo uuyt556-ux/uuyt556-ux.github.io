@@ -38,7 +38,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820) closeMenu();
+      if (window.innerWidth > 980) closeMenu();
     });
   }
 
@@ -52,7 +52,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
 
     items.forEach(function (el, i) {
       el.style.transitionDelay = Math.min(i % 4, 3) * 60 + 'ms';
@@ -60,6 +60,27 @@
     });
   } else {
     items.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav > a[href^="#"]'));
+  var sections = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  }).filter(Boolean);
+
+  function setActive(id) {
+    navLinks.forEach(function (link) {
+      link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+    });
+  }
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (section) { spy.observe(section); });
   }
 
   /* ---------- Copy email ---------- */
@@ -132,8 +153,9 @@
       if (!target) return;
       e.preventDefault();
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var y = target.getBoundingClientRect().top + window.pageYOffset - 76;
-      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      var headerH = header ? header.offsetHeight : 76;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - headerH - 8;
+      window.scrollTo({ top: Math.max(y, 0), behavior: reduce ? 'auto' : 'smooth' });
       if (history.replaceState) history.replaceState(null, '', id);
     });
   });
