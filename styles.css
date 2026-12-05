@@ -1036,3 +1036,41 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .legal-wrap { width: calc(100% - 36px); }
   .legal table { display: block; overflow-x: auto; white-space: nowrap; }
 }
+
+/* K-Game custom logo icons */
+.game-logo-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, .22);
+}
+.sq-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+}
+.about-en {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+}
+.about-en-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em !important;
+  color: var(--blue) !important;
+  margin-bottom: 6px !important;
+}
+.about-en p:last-child {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--muted) !important;
+  margin: 0 !important;
+}
