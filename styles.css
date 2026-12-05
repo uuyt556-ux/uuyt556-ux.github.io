@@ -536,8 +536,8 @@ code {
   box-shadow: var(--shadow);
 }
 
-.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.feature { padding: 34px; display: flex; flex-direction: column; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.feature { padding: 30px; display: flex; flex-direction: column; }
 .feature-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
 .feature h3 { font-size: 25px; font-weight: 800; letter-spacing: -0.04em; }
 .card-desc { margin-top: 12px; color: var(--ink-2); font-size: 15px; line-height: 1.78; }
@@ -851,6 +851,11 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 
 @media (max-width: 1180px) {
   .hero-grid { gap: 52px; }
+  /* 대표 서비스 3장: 태블릿에서는 두 장 + 마지막 한 장이 한 줄을 차지합니다 */
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-wide { grid-column: 1 / -1; }
+  .feature-wide .feature-top { justify-content: flex-start; }
+  .feature-wide .card-desc { max-width: 46em; }
   .float-b { left: -24px; }
   .footer-top { grid-template-columns: 1.5fr 1fr 1fr; }
   .footer-contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
