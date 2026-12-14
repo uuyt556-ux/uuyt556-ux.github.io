@@ -5,4 +5,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://uuyt556-ux.github.io/sitemap.xml
+Sitemap: https://woncheollab.com/sitemap.xml
