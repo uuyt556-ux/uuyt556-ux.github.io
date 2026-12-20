@@ -1103,3 +1103,39 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .faq-item h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.55; }
 .faq-item p { margin-top: 12px; color: var(--ink-2); font-size: 14.6px; line-height: 1.8; }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* Flagship release card (용궁사 — 소원이 이루어지는 절) */
+.feature-hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 34px;
+  background: linear-gradient(135deg, #FFF9EC 0%, #F2FAF6 52%, #EDF3FF 100%);
+  border-color: #EFE3C8;
+}
+.feature-hero:hover { border-color: #E2C98F; }
+.feature-hero-logo {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  object-fit: cover;
+  display: block;
+  flex: none;
+  box-shadow: 0 20px 36px -18px rgba(15, 23, 42, .55);
+}
+.feature-hero-copy { min-width: 0; display: flex; flex-direction: column; }
+.feature-hero .feature-top { justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.feature-hero h3 { font-size: clamp(24px, 2.7vw, 34px); }
+.feature-hero .card-desc { max-width: 54em; font-size: 15.5px; }
+.feature-hero .tags { margin-top: 18px; }
+.feature-hero .card-link { margin-top: 20px; font-size: 15px; }
+@media (max-width: 760px) {
+  .feature-hero { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
+  .feature-hero-logo { width: 84px; height: 84px; border-radius: 20px; }
+  .feature-hero .feature-top { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .feature-hero h3 { font-size: 22px; }
+  .feature-hero .card-desc { font-size: 14.6px; }
+  .feature-hero .card-link { font-size: 14px; }
+}
