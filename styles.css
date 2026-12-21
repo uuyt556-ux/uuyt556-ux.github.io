@@ -1139,3 +1139,13 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .feature-hero .card-desc { font-size: 14.6px; }
   .feature-hero .card-link { font-size: 14px; }
 }
+
+/* Feature card English subline (모두의메타교회 · FOXY) */
+.feature h3 .h3-en {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--muted-2);
+}
