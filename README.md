@@ -3,7 +3,7 @@
 일상과 비즈니스를 가볍게 만드는 AI 앱·웹 스튜디오, 원철프로그램연구소의 공식 사이트입니다.
 
 - 공개 주소: https://uuyt556-ux.github.io/
-- 문의: uuyt77@naver.com
+- 문의: uuyt556@gmail.com
 
 ## 구성
 
